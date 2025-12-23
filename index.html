@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rei das 2 Rodas – Referência em Motos em Vila Velha</title>
+  <meta name="description" content="Sua referência em compra, venda, manutenção e estética automotiva. Atuamos com motos e bicicletas elétricas com qualidade e confiança.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/8e98006f77.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --accent-color: #9D3B21;
+      --accent2-color: #FCE8D7;
+      --accent3-color: #292929;
+      --accent4-color: #8E8E8E;
+      --primary-color: #DF8F1F;
+      --dark-text-color: #292929;
+      --gray-text-color: #B2B2B2;
+      --font-family-body: 'Barlow', sans-serif;
+      --light-text-color: #F5F5F5;
+      --dark-border-color: #9D3B21;
+      --light-border-color: #F5E8E0;
+      --font-family-heading: 'Mukta', sans-serif;
+      --dark-background-color: #292929;
+      --light-background-color: #FCE8D7;
+      --medium-background-color: #EEC2A8;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--font-family-body);
+      color: var(--dark-text-color);
+    }
+    
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 64px;
+      height: 64px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 1000;
+      animation: bounce 2s infinite;
+      transition: all 0.3s;
+    }
+    
+    .floating-whatsapp:hover {
+      background: #128C7E;
+      transform: scale(1.1);
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .filter-btn {
+      background: white;
+      color: var(--dark-text-color);
+      border: 2px solid var(--light-border-color);
+    }
+
+    .filter-btn.active {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-color);
+    }
+
+    .bike-card {
+      transition: all 0.3s;
+    }
+
+    .bike-card.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-white">
+  <!-- Header -->
+  <header class="bg-[var(--dark-background-color)] shadow-lg sticky top-0 z-50">
+    <nav class="container mx-auto px-4">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex-shrink-0">
+          <img src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/fd701a5a-a4df-437e-cbad-67c7ff12e300/public" alt="Rei das 2 Rodas" class="h-28 py-2">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <a href="#sobre" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 text-lg">Sobre</a>
+          <a href="#servicos" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 text-lg">Serviços</a>
+          <a href="#estoque" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 text-lg">Motos</a>
+          <a href="#contato" class="bg-[var(--primary-color)] text-white px-6 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+            Solicite seu Orçamento
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-[var(--light-text-color)] p-2">
+          <i class="fas fa-bars text-3xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4">
+        <div class="flex flex-col space-y-4 mt-4">
+          <a href="#sobre" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 text-lg py-2">Sobre</a>
+          <a href="#servicos" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 text-lg py-2">Serviços</a>
+          <a href="#estoque" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 text-lg py-2">Motos</a>
+          <a href="#contato" class="bg-[var(--primary-color)] text-white px-6 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-semibold text-lg text-center">
+            Solicite seu Orçamento
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-[var(--dark-background-color)] overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/acc13acf-a53b-4384-9249-0cdc41e02d00/publicContain" alt="Motociclistas em estrada" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#292929] via-[#292929]/95 to-[#292929]/70"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-20 lg:py-32 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-left">
+          <div class="inline-flex items-center space-x-2 bg-[var(--primary-color)] px-4 py-2 rounded-full mb-6">
+            <i class="fas fa-star text-white"></i>
+            <span class="text-white font-semibold">5.023 Avaliações no Google</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--light-text-color)] mb-6 leading-tight">
+            Rei das 2 Rodas –
+            <span class="text-[var(--primary-color)]">Referência em Motos</span>
+            em Vila Velha
+          </h1>
+
+          <p class="text-xl text-[var(--light-text-color)] mb-8 leading-relaxed">
+            Compre, venda, consigne ou faça manutenção completa da sua moto — tudo em um só lugar com qualidade garantida e atendimento de excelência.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <a href="https://wa.me/5527997271340" target="_blank" class="inline-flex items-center justify-center bg-[var(--primary-color)] text-white px-8 py-4 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+              <i class="fab fa-whatsapp text-2xl mr-3"></i>
+              Fale no WhatsApp
+            </a>
+            <a href="tel:+5527997271340" class="inline-flex items-center justify-center bg-[var(--dark-background-color)] text-[var(--primary-color)] px-8 py-4 rounded-lg hover:bg-[var(--accent-color)] hover:text-white transition-all duration-300 font-bold text-lg border-2 border-[var(--primary-color)] shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+              <i class="fas fa-phone text-xl mr-3"></i>
+              Ligar Agora
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 text-[var(--light-text-color)]">
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-shield-alt text-[var(--primary-color)] text-2xl"></i>
+              <span class="text-sm">Procedência Garantida</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-tools text-[var(--primary-color)] text-2xl"></i>
+              <span class="text-sm">Mecânica Especializada</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-award text-[var(--primary-color)] text-2xl"></i>
+              <span class="text-sm">Empresa Consolidada</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="hidden lg:grid grid-cols-2 gap-4">
+          <div class="bg-[var(--accent-color)] p-6 rounded-xl border-2 border-[var(--primary-color)] transform hover:scale-105 transition-all duration-300">
+            <i class="fas fa-motorcycle text-[var(--primary-color)] text-4xl mb-4"></i>
+            <h3 class="text-[var(--light-text-color)] font-bold text-xl mb-2">Compra & Venda</h3>
+            <p class="text-[var(--light-text-color)] text-sm">Motos seminovas com qualidade garantida</p>
+          </div>
+          <div class="bg-[var(--accent-color)] p-6 rounded-xl border-2 border-[var(--primary-color)] transform hover:scale-105 transition-all duration-300 mt-8">
+            <i class="fas fa-wrench text-[var(--primary-color)] text-4xl mb-4"></i>
+            <h3 class="text-[var(--light-text-color)] font-bold text-xl mb-2">Mecânica</h3>
+            <p class="text-[var(--light-text-color)] text-sm">Manutenção preventiva e corretiva</p>
+          </div>
+          <div class="bg-[var(--accent-color)] p-6 rounded-xl border-2 border-[var(--primary-color)] transform hover:scale-105 transition-all duration-300">
+            <i class="fas fa-spray-can text-[var(--primary-color)] text-4xl mb-4"></i>
+            <h3 class="text-[var(--light-text-color)] font-bold text-xl mb-2">Estética</h3>
+            <p class="text-[var(--light-text-color)] text-sm">Polimento, vitrificação e mais</p>
+          </div>
+          <div class="bg-[var(--accent-color)] p-6 rounded-xl border-2 border-[var(--primary-color)] transform hover:scale-105 transition-all duration-300 mt-8">
+            <i class="fas fa-hands-helping text-[var(--primary-color)] text-4xl mb-4"></i>
+            <h3 class="text-[var(--light-text-color)] font-bold text-xl mb-2">Consignação</h3>
+            <p class="text-[var(--light-text-color)] text-sm">Venda sua moto com segurança</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-full">
+      <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+        <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#FCE8D7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="sobre" class="bg-[var(--light-background-color)] py-20 lg:py-28">
+    <div class="container mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-[var(--primary-color)]">
+            <img src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/c7b9f9dc-0529-4e0f-0360-c8ca17d32f00/public" alt="Mecânico trabalhando" class="w-full h-auto">
+          </div>
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-[var(--primary-color)] rounded-full opacity-20 blur-3xl"></div>
+          <div class="absolute -top-6 -left-6 w-40 h-40 bg-[var(--accent-color)] rounded-full opacity-20 blur-3xl"></div>
+        </div>
+
+        <div>
+          <div class="inline-block bg-[var(--primary-color)] text-white px-6 py-2 rounded-full font-semibold mb-6 text-sm uppercase tracking-wider">
+            Sobre Nós
+          </div>
+
+          <h2 class="text-4xl lg:text-5xl font-bold text-[var(--dark-text-color)] mb-6 leading-tight">
+            Sua Parceira Completa em
+            <span class="text-[var(--primary-color)]">Motos e Serviços</span>
+          </h2>
+
+          <div class="space-y-4 text-[var(--dark-text-color)] text-lg leading-relaxed mb-8">
+            <p>
+              Trabalhamos com <strong>compra, venda e consignação de motos e bicicletas elétricas</strong>, garantindo procedência, qualidade e confiança em cada negociação.
+            </p>
+            <p>
+              Atuamos também com <strong>mecânica de motos</strong>, oferecendo manutenção preventiva e corretiva com profissionais capacitados e experientes.
+            </p>
+            <p>
+              Além disso, somos referência em <strong>estética automotiva e lava jato especializado</strong>. Realizamos lavagem técnica, polimento, vitrificação, higienização interna, revitalização de plásticos, lavagem de motor e aplicação de ozônio.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 mb-8">
+            <div class="text-center p-4 bg-white rounded-xl shadow-lg border-2 border-[var(--light-border-color)]">
+              <div class="text-3xl lg:text-4xl font-bold text-[var(--primary-color)] mb-2">5.023</div>
+              <div class="text-sm text-[var(--dark-text-color)]">Avaliações Google</div>
+            </div>
+            <div class="text-center p-4 bg-white rounded-xl shadow-lg border-2 border-[var(--light-border-color)]">
+              <div class="text-3xl lg:text-4xl font-bold text-[var(--primary-color)] mb-2">10+</div>
+              <div class="text-sm text-[var(--dark-text-color)]">Anos no Mercado</div>
+            </div>
+            <div class="text-center p-4 bg-white rounded-xl shadow-lg border-2 border-[var(--light-border-color)]">
+              <div class="text-3xl lg:text-4xl font-bold text-[var(--primary-color)] mb-2">100%</div>
+              <div class="text-sm text-[var(--dark-text-color)]">Qualidade</div>
+            </div>
+          </div>
+
+          <a href="#contato" class="inline-flex items-center bg-[var(--dark-background-color)] text-[var(--primary-color)] px-8 py-4 rounded-lg hover:bg-[var(--primary-color)] hover:text-white transition-all duration-300 font-bold text-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+            Conheça Nossa História
+            <i class="fas fa-arrow-right ml-3"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="servicos" class="bg-[var(--dark-background-color)] py-20 lg:py-28 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-[var(--primary-color)] rounded-full opacity-5 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-[var(--accent-color)] rounded-full opacity-5 blur-3xl"></div>
+
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="text-center mb-16">
+        <div class="inline-block bg-[var(--primary-color)] text-white px-6 py-2 rounded-full font-semibold mb-6 text-sm uppercase tracking-wider">
+          Nossos Serviços
+        </div>
+        <h2 class="text-4xl lg:text-5xl font-bold text-[var(--light-text-color)] mb-6 leading-tight">
+          Soluções Completas para Sua <span class="text-[var(--primary-color)]">Moto</span>
+        </h2>
+        <p class="text-xl text-[var(--light-text-color)] max-w-3xl mx-auto">
+          Do showroom à oficina, oferecemos tudo que você precisa em um único lugar
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Service Cards -->
+        <div class="bg-[var(--accent-color)] border-2 border-[var(--primary-color)] rounded-xl p-8 hover:transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl group">
+          <div class="bg-[var(--primary-color)] w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-motorcycle text-white text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-[var(--light-text-color)] mb-4">Compra e Venda</h3>
+          <p class="text-[var(--light-text-color)] mb-4">Motos seminovas com procedência garantida e documentação completa.</p>
+          <a href="#estoque" class="text-[var(--primary-color)] font-semibold hover:text-[var(--light-text-color)] transition-colors inline-flex items-center">
+            Ver Estoque <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+
+        <div class="bg-[var(--accent-color)] border-2 border-[var(--primary-color)] rounded-xl p-8 hover:transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl group">
+          <div class="bg-[var(--primary-color)] w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-hands-helping text-white text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-[var(--light-text-color)] mb-4">Consignação</h3>
+          <p class="text-[var(--light-text-color)] mb-4">Venda sua moto com segurança e agilidade através do nosso sistema de consignação.</p>
+          <a href="#contato" class="text-[var(--primary-color)] font-semibold hover:text-[var(--light-text-color)] transition-colors inline-flex items-center">
+            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+
+        <div class="bg-[var(--accent-color)] border-2 border-[var(--primary-color)] rounded-xl p-8 hover:transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl group">
+          <div class="bg-[var(--primary-color)] w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-bolt text-white text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-[var(--light-text-color)] mb-4">Bicicletas Elétricas</h3>
+          <p class="text-[var(--light-text-color)] mb-4">Opções modernas e sustentáveis para mobilidade urbana com tecnologia de ponta.</p>
+          <a href="#contato" class="text-[var(--primary-color)] font-semibold hover:text-[var(--light-text-color)] transition-colors inline-flex items-center">
+            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+
+        <div class="bg-[var(--accent-color)] border-2 border-[var(--primary-color)] rounded-xl p-8 hover:transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl group">
+          <div class="bg-[var(--primary-color)] w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-wrench text-white text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-[var(--light-text-color)] mb-4">Mecânica de Motos</h3>
+          <p class="text-[var(--light-text-color)] mb-4">Manutenção preventiva e corretiva com profissionais experientes e equipamentos modernos.</p>
+          <a href="#contato" class="text-[var(--primary-color)] font-semibold hover:text-[var(--light-text-color)] transition-colors inline-flex items-center">
+            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+
+        <div class="bg-[var(--accent-color)] border-2 border-[var(--primary-color)] rounded-xl p-8 hover:transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl group">
+          <div class="bg-[var(--primary-color)] w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-spray-can text-white text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-[var(--light-text-color)] mb-4">Estética Automotiva</h3>
+          <p class="text-[var(--light-text-color)] mb-4">Polimento, vitrificação e revitalização para deixar sua moto impecável.</p>
+          <a href="#contato" class="text-[var(--primary-color)] font-semibold hover:text-[var(--light-text-color)] transition-colors inline-flex items-center">
+            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+
+        <div class="bg-[var(--accent-color)] border-2 border-[var(--primary-color)] rounded-xl p-8 hover:transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl group">
+          <div class="bg-[var(--primary-color)] w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-tint text-white text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-[var(--light-text-color)] mb-4">Lava Jato Especializado</h3>
+          <p class="text-[var(--light-text-color)] mb-4">Lavagem técnica, higienização interna, lavagem de motor e aplicação de ozônio.</p>
+          <a href="#contato" class="text-[var(--primary-color)] font-semibold hover:text-[var(--light-text-color)] transition-colors inline-flex items-center">
+            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inventory Section -->
+  <section id="estoque" class="bg-white py-20 lg:py-28">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <div class="inline-block bg-[var(--primary-color)] text-white px-6 py-2 rounded-full font-semibold mb-6 text-sm uppercase tracking-wider">
+          Nosso Estoque
+        </div>
+        <h2 class="text-4xl lg:text-5xl font-bold text-[var(--dark-text-color)] mb-6 leading-tight">
+          Motos <span class="text-[var(--primary-color)]">Disponíveis</span>
+        </h2>
+        <p class="text-xl text-[var(--dark-text-color)] max-w-3xl mx-auto">
+          Confira nossas opções com qualidade garantida e documentação em dia
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex justify-center mb-12 flex-wrap gap-4">
+        <button onclick="filterBikes('all')" class="filter-btn active px-8 py-3 rounded-lg font-bold text-lg transition-all duration-300">
+          Todas
+        </button>
+        <button onclick="filterBikes('honda')" class="filter-btn px-8 py-3 rounded-lg font-bold text-lg transition-all duration-300">
+          Honda
+        </button>
+        <button onclick="filterBikes('yamaha')" class="filter-btn px-8 py-3 rounded-lg font-bold text-lg transition-all duration-300">
+          Yamaha
+        </button>
+      </div>
+
+      <!-- Motos Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="bikesGrid">
+        
+        <!-- Honda PCX 160 -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">
+              Honda
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda PCX 160</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 160cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Scooter Automático</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Freios ABS</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda PCX 160" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Honda Biz 125 -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Honda</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda Biz 125</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 125cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Econômica</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Partida Elétrica</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda Biz 125" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Honda CG 160 -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Honda</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda CG 160</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 160cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Clássica</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Baixo Consumo</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda CG 160" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Honda CB Twister 250 -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Honda</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda CB Twister 250</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 250cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Design Esportivo</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Alta Performance</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda CB Twister 250" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Honda Elite 125 -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Honda</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda Elite 125</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 125cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Scooter Compacto</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Ágil no Trânsito</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda Elite 125" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Honda NXR 160 Bros -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Honda</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda NXR 160 Bros</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 160cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Off-Road</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Robusta</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda NXR 160 Bros" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Honda Pop 110 -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Honda</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda Pop 110</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 110cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Econômica</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Leve e Prática</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda Pop 110" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Honda XRE 190 -->
+        <div class="bike-card honda bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--primary-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Honda</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Honda XRE 190</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 190cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Adventure</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Versátil</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Honda XRE 190" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Yamaha Crosser 150 -->
+        <div class="bike-card yamaha bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--accent-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Yamaha</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Yamaha Crosser 150</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 150cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Off-Road</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Design Robusto</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Yamaha Crosser 150" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Yamaha Fazer 250 -->
+        <div class="bike-card yamaha bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--accent-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Yamaha</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Yamaha Fazer 250</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 250cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Esportiva</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>ABS</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Yamaha Fazer 250" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Yamaha Factor 150 -->
+        <div class="bike-card yamaha bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--accent-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Yamaha</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Yamaha Factor 150</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 150cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Econômica</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Confiável</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Yamaha Factor 150" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+        <!-- Yamaha Lander 250 -->
+        <div class="bike-card yamaha bg-[var(--light-background-color)] rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+          <div class="relative bg-gradient-to-br from-gray-50 to-gray-100 p-6 h-56 flex items-center justify-center">
+            <i class="fas fa-motorcycle text-gray-300 text-8xl absolute opacity-20"></i>
+            <div class="absolute top-4 right-4 bg-[var(--accent-color)] text-white px-3 py-1 rounded-full text-xs font-bold">Yamaha</div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-[var(--dark-text-color)] mb-3">Yamaha Lander 250</h3>
+            <ul class="space-y-2 text-[var(--dark-text-color)] text-sm mb-4">
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Motor 250cc</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Adventure</li>
+              <li class="flex items-center"><i class="fas fa-check text-[var(--primary-color)] mr-2 text-xs"></i>Conforto</li>
+            </ul>
+            <a href="https://wa.me/5527997271340?text=Olá! Gostaria de saber mais sobre a Yamaha Lander 250" target="_blank" class="block w-full text-center bg-[var(--primary-color)] text-white px-4 py-3 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-sm">
+              Saiba Mais
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA Button -->
+      <div class="text-center mt-12">
+        <a href="https://wa.me/5527997271340?text=Olá! Gostaria de conhecer mais motos disponíveis no estoque" target="_blank" class="inline-flex items-center bg-[var(--primary-color)] text-white px-10 py-5 rounded-lg hover:bg-[var(--accent-color)] transition-all duration-300 font-bold text-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+          <i class="fab fa-whatsapp text-2xl mr-3"></i>
+          Ver Mais Motos no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="contato" class="bg-[var(--light-background-color)] py-20 lg:py-28">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <div class="inline-block bg-[var(--primary-color)] text-white px-6 py-2 rounded-full font-semibold mb-6 text-sm uppercase tracking-wider">
+          Venha nos Visitar
+        </div>
+        <h2 class="text-4xl lg:text-5xl font-bold text-[var(--dark-text-color)] mb-6 leading-tight">
+          <span class="text-[var(--primary-color)]">Localização</span> e Horário de Atendimento
+        </h2>
+        <p class="text-xl text-[var(--dark-text-color)] max-w-3xl mx-auto">
+          Estamos prontos para atender você. Visite nossa loja em Vila Velha!
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="space-y-8">
+          <!-- Address -->
+          <div class="bg-white rounded-xl p-8 shadow-xl border-2 border-[var(--light-border-color)] hover:border-[var(--primary-color)] transition-all duration-300">
+            <div class="flex items-start space-x-4">
+              <div class="bg-[var(--primary-color)] w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-[var(--dark-text-color)] mb-3">Endereço</h3>
+                <p class="text-[var(--dark-text-color)] text-lg mb-4">
+                  Av. Carlos Lindenberg, 4590 - Nossa Sra. da Penha<br>
+                  Vila Velha - ES, 29110-286
+                </p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Av.+Carlos+Lindenberg,+4590+-+Nossa+Sra.+da+Penha,+Vila+Velha+-+ES,+29110-286" target="_blank" class="inline-flex items-center text-[var(--primary-color)] font-semibold hover:text-[var(--accent-color)] transition-colors">
+                  <i class="fas fa-directions mr-2"></i>
+                  Traçar Rota
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="bg-white rounded-xl p-8 shadow-xl border-2 border-[var(--light-border-color)] hover:border-[var(--primary-color)] transition-all duration-300">
+            <div class="flex items-start space-x-4">
+              <div class="bg-[var(--primary-color)] w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-phone text-white text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-[var(--dark-text-color)] mb-3">Telefone</h3>
+                <a href="tel:+5527997271340" class="text-[var(--dark-text-color)] text-lg hover:text-[var(--primary-color)] transition-colors">
+                  (27) 99727-1340
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="bg-white rounded-xl p-8 shadow-xl border-2 border-[var(--light-border-color)]">
+            <div class="flex items-start space-x-4">
+              <div class="bg-[var(--primary-color)] w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-clock text-white text-2xl"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold text-[var(--dark-text-color)] mb-4">Horário de Funcionamento</h3>
+                <div class="space-y-3 text-lg">
+                  <div class="flex justify-between items-center pb-3 border-b border-[var(--light-border-color)]">
+                    <span class="text-[var(--dark-text-color)]">Segunda a Sexta</span>
+                    <span class="text-[var(--primary-color)] font-semibold">08h às 18h</span>
+                  </div>
+                  <div class="flex justify-between items-center pb-3 border-b border-[var(--light-border-color)]">
+                    <span class="text-[var(--dark-text-color)]">Sábado</span>
+                    <span class="text-[var(--primary-color)] font-semibold">08h às 12h</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-[var(--dark-text-color)]">Domingo</span>
+                    <span class="text-[var(--accent-color)] font-semibold">Fechado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Button -->
+          <a href="https://wa.me/5527997271340" target="_blank" class="flex items-center justify-center bg-[#25D366] text-white px-8 py-5 rounded-xl hover:bg-[#128C7E] transition-all duration-300 font-bold text-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+            <i class="fab fa-whatsapp text-3xl mr-3"></i>
+            Fale Conosco no WhatsApp
+          </a>
+        </div>
+
+        <!-- Map -->
+        <div class="relative">
+          <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-[var(--primary-color)] h-full min-h-[500px]">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3743.5445!2d-40.2923!3d-20.3545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDIxJzE2LjIiUyA0MMKwMTcnMzIuMyJX!5e0!3m2!1spt-BR!2sbr!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--dark-background-color)] text-[var(--light-text-color)] pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <!-- Company Info -->
+        <div>
+          <a href="/" class="inline-block mb-6">
+            <img src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/fd701a5a-a4df-437e-cbad-67c7ff12e300/public" alt="Rei das 2 Rodas" class="h-24">
+          </a>
+          <p class="text-[var(--light-text-color)] mb-6 leading-relaxed">
+            Sua parceira completa em motos, oferecendo compra, venda, consignação, mecânica e estética automotiva em Vila Velha.
+          </p>
+          <div class="flex items-center space-x-2 text-[var(--primary-color)] mb-2">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span class="ml-2 text-[var(--light-text-color)]">(5.023 avaliações)</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-xl font-bold text-[var(--primary-color)] mb-6">Links Rápidos</h3>
+          <ul class="space-y-3">
+            <li><a href="#sobre" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 flex items-center"><i class="fas fa-chevron-right mr-2 text-sm"></i>Sobre</a></li>
+            <li><a href="#servicos" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 flex items-center"><i class="fas fa-chevron-right mr-2 text-sm"></i>Serviços</a></li>
+            <li><a href="#estoque" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 flex items-center"><i class="fas fa-chevron-right mr-2 text-sm"></i>Motos</a></li>
+            <li><a href="#contato" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors duration-300 flex items-center"><i class="fas fa-chevron-right mr-2 text-sm"></i>Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h3 class="text-xl font-bold text-[var(--primary-color)] mb-6">Serviços</h3>
+          <ul class="space-y-3">
+            <li class="text-[var(--light-text-color)] flex items-center"><i class="fas fa-motorcycle text-[var(--primary-color)] mr-2"></i>Compra e Venda</li>
+            <li class="text-[var(--light-text-color)] flex items-center"><i class="fas fa-hands-helping text-[var(--primary-color)] mr-2"></i>Consignação</li>
+            <li class="text-[var(--light-text-color)] flex items-center"><i class="fas fa-wrench text-[var(--primary-color)] mr-2"></i>Mecânica</li>
+            <li class="text-[var(--light-text-color)] flex items-center"><i class="fas fa-spray-can text-[var(--primary-color)] mr-2"></i>Estética Automotiva</li>
+            <li class="text-[var(--light-text-color)] flex items-center"><i class="fas fa-tint text-[var(--primary-color)] mr-2"></i>Lava Jato</li>
+            <li class="text-[var(--light-text-color)] flex items-center"><i class="fas fa-bolt text-[var(--primary-color)] mr-2"></i>Bicicletas Elétricas</li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h3 class="text-xl font-bold text-[var(--primary-color)] mb-6">Contato</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <i class="fas fa-map-marker-alt text-[var(--primary-color)] mt-1"></i>
+              <span class="text-[var(--light-text-color)]">Av. Carlos Lindenberg, 4590<br>Vila Velha - ES</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-phone text-[var(--primary-color)]"></i>
+              <a href="tel:+5527997271340" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors">(27) 99727-1340</a>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fab fa-whatsapp text-[var(--primary-color)]"></i>
+              <a href="https://wa.me/5527997271340" target="_blank" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors">WhatsApp</a>
+            </li>
+          </ul>
+
+          <!-- Social Links -->
+          <div class="mt-6">
+            <h4 class="text-lg font-bold text-[var(--light-text-color)] mb-4">Redes Sociais</h4>
+            <div class="flex space-x-4">
+              <a href="#" class="bg-[var(--primary-color)] w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--accent-color)] transition-all duration-300 transform hover:-translate-y-1">
+                <i class="fab fa-facebook-f text-white"></i>
+              </a>
+              <a href="#" class="bg-[var(--primary-color)] w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--accent-color)] transition-all duration-300 transform hover:-translate-y-1">
+                <i class="fab fa-instagram text-white"></i>
+              </a>
+              <a href="#" class="bg-[var(--primary-color)] w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--accent-color)] transition-all duration-300 transform hover:-translate-y-1">
+                <i class="fab fa-youtube text-white"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-[var(--accent4-color)] pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+          <p class="text-[var(--light-text-color)] text-sm text-center md:text-left">
+            © 2025 Rei das 2 Rodas. Todos os direitos reservados.
+          </p>
+          <div class="flex space-x-6 text-sm">
+            <a href="#" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors">Termos de Uso</a>
+            <a href="#" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors">Política de Privacidade</a>
+            <a href="#" class="text-[var(--light-text-color)] hover:text-[var(--primary-color)] transition-colors">FAQ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/5527997271340" target="_blank" class="floating-whatsapp">
+    <i class="fab fa-whatsapp text-white text-3xl"></i>
+  </a>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function filterBikes(category) {
+      const bikes = document.querySelectorAll('.bike-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      // Update active button
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // Filter bikes
+      bikes.forEach(bike => {
+        if (category === 'all') {
+          bike.classList.remove('hidden');
+        } else {
+          if (bike.classList.contains(category)) {
+            bike.classList.remove('hidden');
+          } else {
+            bike.classList.add('hidden');
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
